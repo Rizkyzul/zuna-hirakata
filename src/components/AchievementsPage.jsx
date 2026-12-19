@@ -545,7 +545,7 @@ export function AchievementsPage({
           Kelola Data Lokal
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400 mb-3.5">
-          Seluruh progres tersimpan di browser perangkat ini (<code className="text-[11px]">kanasuara:v1</code>). Cadangkan atau pindahkan kapan saja lewat JSON.
+          Seluruh progres tersimpan di browser perangkat ini (<code className="text-[11px]">zuna-hirakata:v1</code>). Cadangkan atau pindahkan kapan saja lewat JSON.
         </p>
 
         {message && (

@@ -262,6 +262,8 @@ export function Quiz({
           isSpeaking={tts.isSpeaking}
           ttsSupported={tts.isSupported}
           voice={voice}
+          speechLang={settings.speechLang}
+          onChangeSpeechLang={(speechLang) => onUpdateSettings({ speechLang })}
         />
       ) : null}
 

@@ -19,7 +19,7 @@
     <script>
       (function () {
         try {
-          var raw = localStorage.getItem('kanasuara:v1');
+          var raw = localStorage.getItem('zuna-hirakata:v1') || localStorage.getItem('kanasuara:v1');
           var theme = 'system';
           if (raw) {
             var parsed = JSON.parse(raw);

@@ -11,7 +11,7 @@ import {
 } from '../lib/storage.js';
 
 /**
- * State global tersinkron ke localStorage ("kanasuara:v1").
+ * State global tersinkron ke localStorage ("zuna-hirakata:v1").
  */
 export function useAppStore() {
   const [data, setData] = useState(() => loadStorage());

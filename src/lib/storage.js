@@ -1,6 +1,7 @@
 import { updateKanaStat, updateDailyStreak, evaluateUnlockedBadges, getTodayKey } from './scoring.js';
 
-export const STORAGE_KEY = 'kanasuara:v1';
+export const STORAGE_KEY = 'zuna-hirakata:v1';
+const LEGACY_STORAGE_KEY = 'kanasuara:v1';
 export const SCHEMA_VERSION = 1;
 
 export const DEFAULT_SETTINGS = {
@@ -84,10 +85,18 @@ export function loadStorage() {
     if (typeof window === 'undefined' || !window.localStorage) {
       return createInitialData();
     }
-    const text = window.localStorage.getItem(STORAGE_KEY);
+    const text =
+      window.localStorage.getItem(STORAGE_KEY) ||
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!text) return createInitialData();
     const parsed = JSON.parse(text);
-    return migrateStorage(parsed);
+    const migrated = migrateStorage(parsed);
+    // Migrasikan otomatis kunci lama ke kunci baru agar progres pengguna tetap aman
+    if (!window.localStorage.getItem(STORAGE_KEY)) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
+    }
+    return migrated;
   } catch {
     return createInitialData();
   }

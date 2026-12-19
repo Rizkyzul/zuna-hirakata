@@ -3,8 +3,10 @@ import { Mic, X } from 'lucide-react';
 export function VoiceButton({
   isSupported,
   isListening,
+  liveTranscript = '',
   disabled = false,
   onStart,
+  onStop,
   onCancel,
 }) {
   if (!isSupported) {
@@ -20,15 +22,16 @@ export function VoiceButton({
       <div className="flex flex-col sm:flex-row gap-2.5 w-full">
         <button
           type="button"
-          onClick={onCancel}
-          className="relative flex-1 min-h-[54px] px-5 rounded-xl bg-vermilion-600 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-md overflow-hidden"
+          onClick={onStop || onCancel}
+          className="relative flex-1 min-h-[54px] px-4 rounded-xl bg-vermilion-600 text-white font-bold text-sm sm:text-base inline-flex items-center justify-center gap-3 shadow-md overflow-hidden"
           aria-live="polite"
+          title="Ketuk untuk selesai & cek suara"
         >
           <span
             className="absolute inset-0 bg-white/10 animate-pulse pointer-events-none"
             aria-hidden="true"
           />
-          <span className="relative flex items-center gap-1 h-5" aria-hidden="true">
+          <span className="relative flex items-center gap-1 h-5 shrink-0" aria-hidden="true">
             <span
               className="w-1 h-3 rounded-full bg-white animate-wave-bar"
               style={{ animationDelay: '0ms' }}
@@ -46,13 +49,15 @@ export function VoiceButton({
               style={{ animationDelay: '450ms' }}
             />
           </span>
-          <span className="relative">Mendengarkan…</span>
+          <span className="relative truncate">
+            {liveTranscript ? `“${liveTranscript}”` : 'Mendengarkan…'}
+          </span>
         </button>
 
         <button
           type="button"
           onClick={onCancel}
-          className="min-h-[54px] px-5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-paper-darkElev text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
+          className="min-h-[54px] px-4 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-paper-darkElev text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-bold text-sm inline-flex items-center justify-center gap-1.5 transition-colors shrink-0"
           aria-label="Batalkan rekaman suara"
         >
           <X className="w-4 h-4" aria-hidden="true" />

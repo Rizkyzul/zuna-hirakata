@@ -78,4 +78,16 @@ describe('matcher.js', () => {
     expect(matchAnswer('syi', shi, { includeIdAliases: true }).matched).toBe(true);
     expect(matchAnswer('ci', chi, { includeIdAliases: true }).matched).toBe(true);
   });
+
+  it('menerima ucapan 1 kana yang memanjang atau terpotong (かー, かっ, しー, かあ)', () => {
+    const ka = getKanaById('ka');
+    const shi = getKanaById('shi');
+    const so = getKanaById('so');
+    expect(matchAnswer('かー', ka).matched).toBe(true);
+    expect(matchAnswer('かっ', ka).matched).toBe(true);
+    expect(matchAnswer('かあ', ka).matched).toBe(true);
+    expect(matchAnswer('しー', shi).matched).toBe(true);
+    expect(matchAnswer('そう', so).matched).toBe(true);
+    expect(matchAnswer('きー', ka).matched).toBe(false);
+  });
 });

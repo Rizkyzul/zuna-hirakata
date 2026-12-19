@@ -183,6 +183,34 @@ export function matchAnswer(
     if (hira === target.hira) {
       return { matched: true, matchedValue: raw, normalized: hira, matchType: 'kana-normalized' };
     }
+    // Toleransi suara 1 kana memanjang/terpotong (mis. "かー" / "かっ" -> "か", "しー" -> "し")
+    if (!target.isWord) {
+      const strippedHira = hira.replace(/[ー〜～っ]+$/g, '');
+      if (strippedHira && strippedHira === target.hira) {
+        return {
+          matched: true,
+          matchedValue: raw,
+          normalized: strippedHira,
+          matchType: 'elongated',
+        };
+      }
+      if (
+        strippedHira.length === 2 &&
+        strippedHira[0] === target.hira &&
+        'あいうえお'.includes(strippedHira[1])
+      ) {
+        const targetVowel = target.romaji[target.romaji.length - 1];
+        const trailingRoma = hiraganaToRomaji(strippedHira[1]);
+        if (trailingRoma === targetVowel || (targetVowel === 'o' && trailingRoma === 'u')) {
+          return {
+            matched: true,
+            matchedValue: raw,
+            normalized: target.romaji,
+            matchType: 'elongated',
+          };
+        }
+      }
+    }
     if (/[\u3040-\u30FF]/.test(hira)) {
       const roma = normalizeText(hiraganaToRomaji(hira));
       if (roma && acceptedRomaji.has(roma)) {

@@ -37,6 +37,8 @@ export function QuizCard({
   isSpeaking,
   ttsSupported,
   voice,
+  speechLang = 'ja-JP',
+  onChangeSpeechLang,
 }) {
   const [typedValue, setTypedValue] = useState('');
   const [selectedChoiceId, setSelectedChoiceId] = useState(null);
@@ -406,11 +408,13 @@ export function QuizCard({
                 <VoiceButton
                   isSupported={voice.isSupported}
                   isListening={voice.isListening}
+                  liveTranscript={voice.liveTranscript}
                   disabled={isFinalFeedback}
                   onStart={() => {
                     voice.clearError();
                     voice.start();
                   }}
+                  onStop={() => voice.stop()}
                   onCancel={() => voice.abort(false)}
                 />
               </div>
@@ -427,6 +431,39 @@ export function QuizCard({
                 <span>Lupa</span>
               </button>
             </div>
+
+            {/* Pilihan cepat bahasa pengenalan suara */}
+            {voice.isSupported && onChangeSpeechLang && (
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-0.5 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                <span>Bahasa mic:</span>
+                <div className="inline-flex p-0.5 rounded-lg bg-slate-100 dark:bg-paper-darkElev border border-slate-200/70 dark:border-slate-800">
+                  {[
+                    { id: 'ja-JP', label: 'Jepang (ja-JP)' },
+                    { id: 'id-ID', label: 'Indonesia (id-ID)' },
+                  ].map((opt) => {
+                    const active = speechLang === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => {
+                          if (voice.isListening) voice.abort(true);
+                          onChangeSpeechLang(opt.id);
+                        }}
+                        aria-pressed={active}
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-bold transition-colors ${
+                          active
+                            ? 'bg-white dark:bg-paper-darkCard text-vermilion-600 dark:text-vermilion-300 shadow-sm'
+                            : 'text-slate-500 dark:text-slate-400 hover:text-sumi dark:hover:text-slate-200'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </>
         ) : null}
 

@@ -54,7 +54,7 @@ Aplikasi web interaktif untuk menghafal **Hiragana** & **Katakana** dengan jawab
 - **Onboarding Target Harian Terkunci:** saat pertama kali membuka aplikasi, pengguna memilih target pribadi (`10`, `20`, `30`, `50`, atau angka kustom `5–200` soal/hari) yang kemudian dikunci untuk menjaga konsistensi.
 - **Pengingat Motivasi Browser:** notifikasi browser berbasis Web Notifications API dengan pilihan jam pengingat (`08:00`–`21:00`) dan pengingat *in-app* bila target hari ini belum tuntas.
   > *Catatan:* Notifikasi berjalan saat tab aplikasi aktif atau di latar belakang; pengiriman push ketika browser tertutup sepenuhnya memerlukan server Web Push/VAPID eksternal.
-- **Statistik & Spaced Repetition** (`localStorage` kunci `kanasuara:v1`): bobot Leitner `0–5`, streak harian, 12 badge pencapaian, grafik akurasi 14 hari (SVG), heatmap 46 huruf, serta ekspor/impor progres JSON dan reset data.
+- **Statistik & Spaced Repetition** (`localStorage` kunci `zuna-hirakata:v1`): bobot Leitner `0–5`, streak harian, 12 badge pencapaian, grafik akurasi 14 hari (SVG), heatmap 46 huruf, serta ekspor/impor progres JSON dan reset data.
 
 ### 7. Desain & Aksesibilitas
 - Palet *cool mist / slate-indigo* & tinta *sumi* (`#1D2434`) dengan aksen vermilion lembut (`#D3402A`) dan ilustrasi SVG Gunung Fuji, danau, cemara, serta torii.

@@ -9,6 +9,7 @@ import {
   Timer,
   Heart,
   Sparkles,
+  ExternalLink,
 } from 'lucide-react';
 import { getKanaPool, getLevelLabel } from '../data/kana.js';
 import { countMastered, getTodayKey } from '../lib/scoring.js';
@@ -178,6 +179,32 @@ export function Home({ data, onUpdateSettings }) {
         onChangeCustomRows={(customRows) => onUpdateSettings({ customRows })}
         onChangeWordMode={(wordMode) => onUpdateSettings({ wordMode })}
       />
+
+      {/* Jembatan Lanjut ke zuna JFT */}
+      <section className="rounded-2xl bg-[#0E2233] text-white border border-[#182F43] shadow-soft-dark p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="space-y-1">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0F6B5B]/40 border border-[#45AD9B]/40 text-[#AAE0D5]">
+            {mastered >= 35 ? `Mantap! ${mastered}/46 kana dikuasai` : 'Tahap Berikutnya • A1 → A2'}
+          </span>
+          <h2 className="text-base sm:text-lg font-extrabold leading-snug">
+            {mastered >= 35
+              ? 'Sudah siap naik level ke zuna JFT!'
+              : 'Lanjutkan dari HiraKata ke zuna JFT'}
+          </h2>
+          <p className="text-xs text-slate-300 leading-relaxed max-w-md">
+            Kurikulum 13 pekan (65 hari) berbasis IRODORI: 480 kosakata SRS, 11 tes Jumat, 2 simulasi CBT, dan kesiapan SSW Pertanian &amp; Pengolahan Makanan.
+          </p>
+        </div>
+        <a
+          href="https://zuna-jft.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="shrink-0 min-h-[46px] px-5 rounded-xl bg-[#0F6B5B] hover:bg-[#1F8B78] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
+        >
+          <span>Buka zuna JFT</span>
+          <ExternalLink className="w-4 h-4" aria-hidden="true" />
+        </a>
+      </section>
     </div>
   );
 }

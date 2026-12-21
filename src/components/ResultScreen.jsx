@@ -166,6 +166,20 @@ export function ResultScreen({
           <span>Main lagi</span>
         </button>
       </div>
+
+      {accuracy >= 80 && (
+        <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+          Sudah lancar membaca kana? Lanjut belajar kalimat, audio &amp; SSW di{' '}
+          <a
+            href="https://zuna-jft.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#0F6B5B] dark:text-[#76C9BA] hover:underline"
+          >
+            zuna JFT ↗
+          </a>
+        </div>
+      )}
     </section>
   );
 }

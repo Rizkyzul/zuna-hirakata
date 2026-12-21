@@ -177,7 +177,15 @@ export default function App() {
         </main>
 
         <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-400 dark:text-slate-500 border-t border-slate-200/70 dark:border-slate-800/70">
-          zuna HiraKata · Latihan Hiragana &amp; Katakana
+          zuna HiraKata · Latihan Hiragana &amp; Katakana ·{' '}
+          <a
+            href="https://zuna-jft.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-[#0F6B5B] dark:text-[#76C9BA] hover:underline"
+          >
+            Lanjut ke zuna JFT ↗
+          </a>
         </footer>
 
         <SettingsPanel

@@ -159,6 +159,32 @@ export function Guide({ settings }) {
         </div>
       </section>
 
+      {/* Rencana 7 Hari Pemula */}
+      <section className="rounded-2xl bg-white dark:bg-[#11182D] border border-slate-200/80 dark:border-[#27345A] p-5 shadow-soft dark:shadow-soft-dark">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="hanko-seal w-6 h-6 rounded text-xs font-bold inline-flex items-center justify-center">七</span>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+            Rencana 7 Hari Hafal Hiragana &amp; Katakana
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          {[
+            { d: 'Hari 1–2', t: 'Hiragana Vokal & Baris K–T', desc: 'Fokus baris あ, か, さ, た. Tonton animasi goresan lalu ketik 20 soal.' },
+            { d: 'Hari 3–4', t: 'Hiragana N–W & ん', desc: 'Selesaikan な, は, ま, や, ら, わ. Latih pasangan ぬ/め dan ね/れ/わ.' },
+            { d: 'Hari 5', t: 'Katakana Dasar & Kembar', desc: 'Hafalkan katakana kata serapan. Bedakan シ/ツ dan ソ/ン.' },
+            { d: 'Hari 6–7', t: 'Dakuten, Yoon & Speed 60dtk', desc: 'Aktifkan が/ぱ & きゃ, targetkan 25+ benar di Speed 60dtk → lanjut zuna JFT!' },
+          ].map((s) => (
+            <div key={s.d} className="rounded-xl bg-slate-50 dark:bg-[#192340] border border-slate-200/80 dark:border-[#27345A] p-3.5 space-y-1">
+              <span className="inline-block px-2 py-0.5 rounded bg-[#C9352B]/15 text-[#C9352B] dark:text-[#FFB3A8] font-extrabold text-[10.5px]">
+                {s.d}
+              </span>
+              <div className="font-extrabold text-slate-900 dark:text-white">{s.t}</div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       {/* Tabel Kana Interaktif */}
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft dark:shadow-soft-dark">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

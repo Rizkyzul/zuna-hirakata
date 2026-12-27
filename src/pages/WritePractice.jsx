@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Star, Sparkles } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Star, Sparkles, PlayCircle, PenTool } from 'lucide-react';
 import { BASIC_KANA, TWIN_KANA_IDS } from '../data/kana.js';
 import { useSpeechSynthesis } from '../hooks/useSpeechSynthesis.js';
 import { StrokeCanvas } from '../components/StrokeCanvas.jsx';
+import { KanjiStrokeAnimator } from '../components/KanjiStrokeAnimator.jsx';
 
 export function WritePractice({ data, onToggleFavorite }) {
   const { settings, favorites = [] } = data;
@@ -12,6 +13,7 @@ export function WritePractice({ data, onToggleFavorite }) {
   const [script, setScript] = useState(settings?.script === 'kata' ? 'kata' : 'hira');
   const [filterTwins, setFilterTwins] = useState(false);
   const [index, setIndex] = useState(0);
+  const [viewMode, setViewMode] = useState('anim'); // anim | trace
 
   const list = useMemo(() => {
     if (filterTwins) {
@@ -119,13 +121,43 @@ export function WritePractice({ data, onToggleFavorite }) {
           </p>
         </div>
 
-        {/* Kanvas menulis */}
-        <StrokeCanvas
-          kana={current}
-          script={script}
-          kanaFont={settings?.kanaFont}
-          onSpeak={tts.speak}
-        />
+        {/* Toggle Animasi Goresan KanjiVG vs Kanvas Tulis */}
+        <div className="grid grid-cols-2 p-1 rounded-xl bg-slate-100 dark:bg-[#192340] gap-1 text-xs font-bold">
+          <button
+            type="button"
+            onClick={() => setViewMode('anim')}
+            className={`py-2 rounded-lg inline-flex items-center justify-center gap-1.5 transition-all ${
+              viewMode === 'anim'
+                ? 'bg-white dark:bg-[#11182D] text-vermilion-600 dark:text-[#EF5A4E] shadow-sm'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            <PlayCircle className="w-4 h-4" /> Animasi Goresan
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('trace')}
+            className={`py-2 rounded-lg inline-flex items-center justify-center gap-1.5 transition-all ${
+              viewMode === 'trace'
+                ? 'bg-white dark:bg-[#11182D] text-vermilion-600 dark:text-[#EF5A4E] shadow-sm'
+                : 'text-slate-500 dark:text-slate-400'
+            }`}
+          >
+            <PenTool className="w-4 h-4" /> Kanvas Menulis
+          </button>
+        </div>
+
+        {/* Animasi KanjiVG atau Kanvas menulis */}
+        {viewMode === 'anim' ? (
+          <KanjiStrokeAnimator char={script === 'kata' ? current.kata : current.hira} size={260} />
+        ) : (
+          <StrokeCanvas
+            kana={current}
+            script={script}
+            kanaFont={settings?.kanaFont}
+            onSpeak={tts.speak}
+          />
+        )}
 
         {/* Navigasi Sebelumnya / Berikutnya */}
         <div className="flex items-center justify-between gap-3 pt-1">

@@ -29,7 +29,7 @@ export function DailyGoalModal({ open, initialGoal = 20, onConfirm }) {
   const [selectedGoal, setSelectedGoal] = useState(initialGoal);
   const [customGoal, setCustomGoal] = useState('');
   const [useCustom, setUseCustom] = useState(false);
-  const [wantReminder, setWantReminder] = useState(true);
+  const [wantReminder, setWantReminder] = useState(false);
   const [reminderHour, setReminderHour] = useState(19);
   const [submitting, setSubmitting] = useState(false);
 

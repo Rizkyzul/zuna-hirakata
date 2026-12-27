@@ -185,6 +185,43 @@ export function Guide({ settings }) {
         </div>
       </section>
 
+      {/* Contoh Kata Dakuten & Yoon dengan Audio */}
+      <section className="rounded-2xl bg-white dark:bg-[#11182D] border border-slate-200/80 dark:border-[#27345A] p-5 shadow-soft dark:shadow-soft-dark space-y-3">
+        <div>
+          <h2 className="text-base font-bold text-slate-900 dark:text-slate-50">
+            Contoh Kata Dakuten (が/ぱ) &amp; Yoon (きゃ/しょ)
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Ketuk kartu kata untuk langsung mendengar pengucapan aslinya.
+          </p>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {[
+            { jp: 'がくせい', roma: 'gakusei', id: 'pelajar' },
+            { jp: 'でんわ', roma: 'denwa', id: 'telepon' },
+            { jp: 'ぱん / パン', roma: 'pan', id: 'roti' },
+            { jp: 'ばす / バス', roma: 'basu', id: 'bus' },
+            { jp: 'きょう', roma: 'kyou', id: 'hari ini' },
+            { jp: 'しゅくだい', roma: 'shukudai', id: 'PR / tugas' },
+            { jp: 'おちゃ', roma: 'ocha', id: 'teh Jepang' },
+            { jp: 'りょこう', roma: 'ryokou', id: 'wisata' },
+          ].map((w) => (
+            <button
+              key={w.jp}
+              type="button"
+              onClick={() => tts.speak(w.jp.split('/')[0].trim())}
+              className="rounded-xl bg-slate-50 dark:bg-[#192340] border border-slate-200/80 dark:border-[#27345A] hover:border-vermilion-400 p-3 text-left transition-colors"
+            >
+              <div className={`jp ${fontClass} text-base font-extrabold text-slate-900 dark:text-white`}>
+                {w.jp}
+              </div>
+              <div className="text-[10.5px] font-bold text-vermilion-600 dark:text-rose-300">{w.roma}</div>
+              <div className="text-[11px] text-slate-500 dark:text-slate-400">{w.id}</div>
+            </button>
+          ))}
+        </div>
+      </section>
+
       {/* Tabel Kana Interaktif */}
       <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 p-5 shadow-soft dark:shadow-soft-dark">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-4">

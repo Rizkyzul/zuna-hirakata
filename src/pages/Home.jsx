@@ -57,7 +57,7 @@ export function Home({ data, onUpdateSettings }) {
   const bestSpeedForLevel = speedBest[levelLabel] || null;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div className="mx-auto max-w-3xl space-y-5 animate-fade-up">
       {/* ==================== 3D MOUNT FUJI HERO ==================== */}
       <section className="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl min-h-[300px] sm:min-h-[330px] flex flex-col justify-between bg-[#0b1228]">
         <div className="absolute inset-0 z-0">
@@ -125,7 +125,7 @@ export function Home({ data, onUpdateSettings }) {
         {/* Hero Copy */}
         <div className="relative z-20 px-5 sm:px-7 pb-6 pt-4 text-white space-y-3 pointer-events-none">
           <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span className="hanko-seal px-2 py-0.5 rounded text-[10px] font-bold">あいう</span>
+            <span className="hanko-seal px-2 py-0.5 rounded text-[10px] font-bold animate-float-cheer">あいう</span>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 text-amber-200">
               <Flame className="w-3.5 h-3.5 text-rose-400" />
               {data.streak?.current || 0} hari streak

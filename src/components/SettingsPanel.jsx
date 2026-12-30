@@ -86,7 +86,7 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-[2px] animate-backdrop"
       role="dialog"
       aria-modal="true"
       aria-labelledby="settings-title"
@@ -94,7 +94,7 @@ export function SettingsPanel({ open, settings, onUpdate, onClose, onTestSpeak }
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md h-full bg-white dark:bg-paper-darkCard border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col safe-top safe-bottom">
+      <div className="w-full max-w-md h-full bg-white dark:bg-paper-darkCard border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col safe-top safe-bottom animate-drawer-in">
         {/* Header */}
         <div className="flex items-center justify-between px-5 h-16 border-b border-slate-200 dark:border-slate-800 shrink-0">
           <h2 id="settings-title" className="text-lg font-extrabold text-slate-900 dark:text-slate-50">

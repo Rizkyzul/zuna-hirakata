@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Mic, Volume2, Sparkles, Keyboard } from 'lucide-react';
 import { BASIC_KANA, BASIC_ROWS, DAKUTEN_KANA, YOON_KANA } from '../data/kana.js';
 import { useSpeechSynthesis } from '../hooks/useSpeechSynthesis.js';
+import { VocabIllustration } from '../components/VocabIllustration.jsx';
 
 const SIMILAR_PAIRS = [
   {
@@ -210,13 +211,16 @@ export function Guide({ settings }) {
               key={w.jp}
               type="button"
               onClick={() => tts.speak(w.jp.split('/')[0].trim())}
-              className="rounded-xl bg-slate-50 dark:bg-[#192340] border border-slate-200/80 dark:border-[#27345A] hover:border-vermilion-400 p-3 text-left transition-colors"
+              className="rounded-xl bg-slate-50 dark:bg-[#192340] border border-slate-200/80 dark:border-[#27345A] hover:border-vermilion-400 p-3 text-left transition-colors flex items-center gap-2.5"
             >
-              <div className={`jp ${fontClass} text-base font-extrabold text-slate-900 dark:text-white`}>
-                {w.jp}
+              <VocabIllustration item={{ jp: w.jp, meaning: w.id }} size="sm" />
+              <div className="min-w-0">
+                <div className={`jp ${fontClass} text-base font-extrabold text-slate-900 dark:text-white truncate`}>
+                  {w.jp}
+                </div>
+                <div className="text-[10.5px] font-bold text-vermilion-600 dark:text-rose-300">{w.roma}</div>
+                <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{w.id}</div>
               </div>
-              <div className="text-[10.5px] font-bold text-vermilion-600 dark:text-rose-300">{w.roma}</div>
-              <div className="text-[11px] text-slate-500 dark:text-slate-400">{w.id}</div>
             </button>
           ))}
         </div>
@@ -283,7 +287,7 @@ export function Guide({ settings }) {
                         </div>
                         <span className="mt-0.5 text-[10px] font-bold uppercase text-vermilion-600 dark:text-vermilion-300 inline-flex items-center gap-0.5">
                           {item.romaji}
-                          <Volume2 className="w-2.5 h-2.5 opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true" />
+                          <Volume2 className="w-2.5 h-2.5 opacity-100 md:opacity-0 md:group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" aria-hidden="true" />
                         </span>
                       </button>
                     ))}

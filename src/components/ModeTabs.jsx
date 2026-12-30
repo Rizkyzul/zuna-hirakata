@@ -25,7 +25,7 @@ export function ScriptTabs({ script, onChangeScript }) {
             type="button"
             aria-selected={active}
             onClick={() => onChangeScript(tab.id)}
-            className={`flex-1 sm:flex-initial min-h-[42px] px-2.5 sm:px-3.5 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
+            className={`flex-1 sm:flex-initial min-h-[44px] px-2.5 sm:px-3.5 rounded-lg text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-1.5 transition-all whitespace-nowrap ${
               active
                 ? 'bg-white dark:bg-paper-darkCard text-vermilion-600 dark:text-vermilion-300 shadow-sm'
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'

@@ -1,5 +1,6 @@
 import { Trophy, Clock, Target, RotateCcw, RefreshCw, Volume2, Sparkles } from 'lucide-react';
 import { formatDuration } from '../lib/scoring.js';
+import { VocabIllustration } from './VocabIllustration.jsx';
 
 export function ResultScreen({
   correctCount,
@@ -119,6 +120,9 @@ export function ResultScreen({
                   aria-label={`Dengarkan ${kana.romaji}`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
+                    {kana.isWord && kana.meaning && (
+                      <VocabIllustration item={{ jp: glyph, reading: kana.hira, meaning: kana.meaning }} size="sm" />
+                    )}
                     <span lang="ja" className={`${fontClass} ${kana.isWord ? 'text-lg' : 'text-2xl'} font-medium text-rose-800 dark:text-rose-200 whitespace-nowrap`}>
                       {glyph}
                     </span>

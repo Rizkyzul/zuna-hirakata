@@ -1,5 +1,6 @@
 import { Volume2, Star } from 'lucide-react';
 import { JapaneseBackdrop } from './JapaneseBackdrop.jsx';
+import { VocabIllustration } from './VocabIllustration.jsx';
 
 export function KanaStage({
   question,
@@ -100,6 +101,26 @@ export function KanaStage({
                 : question.script === 'kata'
                 ? 'Pilih KATAKANA yang benar'
                 : 'Pilih HIRAGANA yang benar'}
+            </span>
+          )}
+        </div>
+      )}
+
+      {/* Ilustrasi konteks kata/frasa */}
+      {isWord && question.target?.meaning && (
+        <div className="relative z-10 mb-2 flex items-center justify-center gap-2">
+          <VocabIllustration
+            item={{
+              jp: question.glyph || question.target.hira,
+              reading: question.target.hira,
+              meaning: question.target.meaning,
+            }}
+            size="sm"
+            hideMotif={isPromptRomaji && !feedbackStatus}
+          />
+          {feedbackStatus && (
+            <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 text-sumi dark:text-slate-100">
+              {question.target.meaning}
             </span>
           )}
         </div>

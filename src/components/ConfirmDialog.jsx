@@ -26,12 +26,12 @@ export function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/50 backdrop-blur-[2px] animate-slide-up"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/50 backdrop-blur-[2px] animate-slide-up overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-sm rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-xl p-5 sm:p-6">
+      <div className="w-full max-w-sm max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-xl p-5 sm:p-6 my-auto">
         <h2
           id="confirm-dialog-title"
           className="text-lg font-bold text-slate-900 dark:text-slate-50"

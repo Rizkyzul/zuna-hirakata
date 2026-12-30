@@ -16,8 +16,8 @@ export function AccuracyChart({ points }) {
     .join(' ');
 
   return (
-    <div className="w-full overflow-x-auto">
-      <svg viewBox={`0 0 ${width} ${height + 24}`} className="w-full min-w-[300px] h-auto" role="img" aria-label="Grafik akurasi latihan 14 hari terakhir">
+    <div className="w-full overflow-x-auto max-w-full thin-scroll">
+      <svg viewBox={`0 0 ${width} ${height + 24}`} className="w-full h-auto" role="img" aria-label="Grafik akurasi latihan 14 hari terakhir">
         {[0, 50, 100].map((tick) => {
           const y = padY + (1 - tick / 100) * innerH;
           return (

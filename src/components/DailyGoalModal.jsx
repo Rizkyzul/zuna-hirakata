@@ -67,7 +67,7 @@ export function DailyGoalModal({ open, initialGoal = 20, onConfirm }) {
     >
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 my-auto animate-pop-in space-y-5"
+        className="w-full max-w-md max-h-[92dvh] overflow-y-auto rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200 dark:border-slate-800 shadow-2xl p-5 sm:p-6 my-auto animate-pop-in space-y-5 thin-scroll"
       >
         <div className="text-center">
           <div className="mx-auto w-12 h-12 rounded-2xl bg-peach-bg dark:bg-vermilion-900/40 text-vermilion-500 flex items-center justify-center mb-3">

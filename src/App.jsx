@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import { useAppStore } from './hooks/useLocalStorage.js';
 import { useSpeechSynthesis } from './hooks/useSpeechSynthesis.js';
 import { getTodayKey } from './lib/scoring.js';
@@ -10,6 +11,7 @@ import {
 import { Header } from './components/Header.jsx';
 import { SettingsPanel } from './components/SettingsPanel.jsx';
 import { DailyGoalModal } from './components/DailyGoalModal.jsx';
+import { CoffeeDonationModal, CoffeeSupportBanner } from './components/CoffeeDonation.jsx';
 import { Home } from './pages/Home.jsx';
 import { Quiz } from './pages/Quiz.jsx';
 import { WritePractice } from './pages/WritePractice.jsx';
@@ -19,6 +21,7 @@ import { Guide } from './pages/Guide.jsx';
 export default function App() {
   const store = useAppStore();
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [coffeeOpen, setCoffeeOpen] = useState(false);
   const [reminderDismissed, setReminderDismissed] = useState(false);
   const tts = useSpeechSynthesis({ rate: store.settings?.speechRate || 0.9 });
 
@@ -99,6 +102,7 @@ export default function App() {
           theme={store.settings.theme}
           onToggleTheme={handleToggleTheme}
           onOpenSettings={() => setSettingsOpen(true)}
+          onOpenCoffee={() => setCoffeeOpen(true)}
         />
 
         {showInAppReminder && (
@@ -176,25 +180,28 @@ export default function App() {
           </Routes>
         </main>
 
-        <footer className="py-4 px-4 text-center text-[11px] font-medium text-slate-500 dark:text-[#A6B0CE] border-t border-slate-200/70 dark:border-[#27345A]">
-          zuna HiraKata · Tema Gunung Fuji ·{' '}
-          <a
-            href="https://zuna-jft.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-teal-600 dark:text-teal-300 hover:underline"
-          >
-            zuna JFT &amp; SSW ↗
-          </a>{' '}
-          ·{' '}
-          <a
-            href="https://zuna-jlpt.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-bold text-vermilion-600 dark:text-rose-300 hover:underline"
-          >
-            zuna JLPT (N5–N1) ↗
-          </a>
+        <footer className="py-5 px-3 sm:px-5 text-center text-[11px] font-medium text-slate-500 dark:text-[#A6B0CE] border-t border-slate-200/70 dark:border-[#27345A]">
+          <CoffeeSupportBanner appName="zuna HiraKata" onOpen={() => setCoffeeOpen(true)} />
+          <div>
+            zuna HiraKata · Tema Gunung Fuji ·{' '}
+            <a
+              href="https://zuna-jft.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-teal-600 dark:text-teal-300 hover:underline inline-flex items-center gap-0.5"
+            >
+              zuna JFT &amp; SSW <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>{' '}
+            ·{' '}
+            <a
+              href="https://zuna-jlpt.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-bold text-vermilion-600 dark:text-rose-300 hover:underline inline-flex items-center gap-0.5"
+            >
+              zuna JLPT (N5–N1) <ExternalLink className="w-3 h-3" aria-hidden="true" />
+            </a>
+          </div>
         </footer>
 
         <SettingsPanel
@@ -203,6 +210,12 @@ export default function App() {
           onUpdate={store.updateSettings}
           onClose={() => setSettingsOpen(false)}
           onTestSpeak={tts.speak}
+        />
+
+        <CoffeeDonationModal
+          open={coffeeOpen}
+          onClose={() => setCoffeeOpen(false)}
+          appName="zuna HiraKata"
         />
 
         {/* Modal Target Harian pertama kali buka (dikunci setelah disimpan) */}

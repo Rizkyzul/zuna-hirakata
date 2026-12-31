@@ -1,4 +1,4 @@
-import { Trophy, Clock, Target, RotateCcw, RefreshCw, Volume2, Sparkles } from 'lucide-react';
+import { Trophy, Clock, Target, RotateCcw, RefreshCw, Volume2, Sparkles, ExternalLink } from 'lucide-react';
 import { formatDuration } from '../lib/scoring.js';
 import { VocabIllustration } from './VocabIllustration.jsx';
 
@@ -178,9 +178,9 @@ export function ResultScreen({
             href="https://zuna-jft.vercel.app/"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-bold text-[#0F6B5B] dark:text-[#76C9BA] hover:underline"
+            className="font-bold text-[#0F6B5B] dark:text-[#76C9BA] hover:underline inline-flex items-center gap-0.5"
           >
-            zuna JFT ↗
+            zuna JFT <ExternalLink className="w-3 h-3" aria-hidden="true" />
           </a>
         </div>
       )}

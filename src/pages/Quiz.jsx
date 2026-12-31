@@ -144,7 +144,7 @@ export function Quiz({
           {[
             { id: 'normal', label: 'Normal', icon: Sparkles },
             { id: 'speed', label: 'Speed 60dtk', icon: Timer },
-            { id: 'survival', label: 'Survival 3♥', icon: Heart },
+            { id: 'survival', label: 'Survival 3 Nyawa', icon: Heart },
           ].map(({ id, label, icon: Icon }) => {
             const active = (settings.challengeMode || 'normal') === id;
             return (

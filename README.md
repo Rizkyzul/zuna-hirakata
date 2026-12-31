@@ -17,7 +17,7 @@ Aplikasi web interaktif untuk menghafal **Hiragana** & **Katakana** dengan jawab
 - **Bentuk soal fleksibel:**
   - **1 Huruf** — fokus pengenalan satu kana.
   - **Kata (2–4 huruf)** — kosakata Jepang asli dengan arti bahasa Indonesia setelah menjawab.
-  - **Frasa & Khusus** — sapaan sehari-hari (`おはよう`, `こんにちは`, `ありがとう`, `すみません`, `おいしい`, `おやすみ`), *sokuon* (`っ`/`ッ`), vokal panjang (`ー`/`おう`/`えい`), dan aturan partikel (`は→wa`, `へ→e`, `を→o`) lengkap dengan catatan penjelasan (`💡`).
+  - **Frasa & Khusus** — sapaan sehari-hari (`おはよう`, `こんにちは`, `ありがとう`, `すみません`, `おいしい`, `おやすみ`), *sokuon* (`っ`/`ッ`), vokal panjang (`ー`/`おう`/`えい`), dan aturan partikel (`は→wa`, `へ→e`, `を→o`) lengkap dengan catatan penjelasan.
   - **Campur** — gabungan seimbang huruf, kata, dan frasa.
 
 ### 2. Pilihan Level & Aksara Fleksibel
@@ -38,7 +38,7 @@ Aplikasi web interaktif untuk menghafal **Hiragana** & **Katakana** dengan jawab
 - **Mode Tantangan:**
   - **Normal** (10 / 20 / 50 / tanpa batas).
   - **Speed 60dtk** — berpacu waktu dengan rekor tertinggi per level.
-  - **Survival 3♥** — bertahan dengan 3 nyawa.
+  - **Survival 3 Nyawa** — bertahan dengan 3 nyawa.
 
 ### 4. Latihan Menulis (Urutan Goresan)
 - Halaman khusus **`/menulis`** dan tombol **`Coba Tulis`** inline pada kartu soal huruf tunggal (otomatis disembunyikan sebelum menjawab pada Mode 2 agar tidak membocorkan bentuk huruf).
@@ -85,7 +85,7 @@ src/
     useSpeechRecognition.js  # Wrapper Web Speech API (STT)
     useSpeechSynthesis.js    # Wrapper SpeechSynthesis (TTS)
     useLocalStorage.js       # State global tersinkron ke localStorage & tema
-    useQuiz.js               # State machine kuis (normal, speed 60dtk, survival 3♥)
+    useQuiz.js               # State machine kuis (normal, speed 60dtk, survival 3 nyawa)
   lib/
     matcher.js               # Normalisasi & pencocokan jawaban (romaji, kana, homofon, sokuon)
     questionGenerator.js     # Spaced repetition, distraktor mirip, kata & frasa

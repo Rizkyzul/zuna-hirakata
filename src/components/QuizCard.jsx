@@ -9,6 +9,7 @@ import {
   Timer,
   Heart,
   PenLine,
+  Lightbulb,
 } from 'lucide-react';
 import { ScriptTabs } from './ModeTabs.jsx';
 import { KanaStage } from './KanaStage.jsx';
@@ -313,8 +314,9 @@ export function QuizCard({
           <div className="flex-1 min-w-0">
             <p>{feedback.message}</p>
             {feedback.status !== 'retry' && question.target.ruleNote && (
-              <p className="text-xs font-medium opacity-90 mt-1">
-                💡 {question.target.ruleNote}
+              <p className="text-xs font-medium opacity-90 mt-1 flex items-start gap-1.5">
+                <Lightbulb className="w-3.5 h-3.5 shrink-0 text-amber-500 mt-0.5" aria-hidden="true" />
+                <span>{question.target.ruleNote}</span>
               </p>
             )}
             {feedback.status !== 'correct' &&

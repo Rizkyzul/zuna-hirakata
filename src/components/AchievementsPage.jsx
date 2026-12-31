@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Flame, Trophy, Target, BookCheck, Award, Crown, Sparkles, Shield, Mic, Star } from 'lucide-react';
+import { Flame, Trophy, Target, BookCheck, Award, Crown, Sparkles, Shield, Mic, Star, ArrowLeftRight } from 'lucide-react';
 import { BADGE_DEFINITIONS, build14DayAccuracy, countMastered, formatDuration, getTotalAttempts, getTotalCorrect } from '../lib/scoring.js';
 import { ConfirmDialog } from './ConfirmDialog.jsx';
 import { AccuracyChart } from './achievements/AccuracyChart.jsx';
@@ -71,7 +71,10 @@ export function AchievementsPage({ data, onExportJson, onImportJson, onResetAll,
       {data.history.length > 0 && (
         <section className="rounded-2xl bg-white dark:bg-paper-darkCard border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-soft dark:shadow-soft-dark">
           <h2 className="text-base font-bold text-slate-900 dark:text-slate-50 mb-3">Riwayat Sesi Terbaru</h2>
-          <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1">Geser tabel ke kanan/kiri ↔</div>
+          <div className="text-[11px] font-bold text-slate-400 sm:hidden mb-1 flex items-center gap-1">
+            <span>Geser tabel ke kanan/kiri</span>
+            <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+          </div>
           <div className="overflow-x-auto max-w-full thin-scroll">
             <table className="w-full text-left text-xs sm:text-sm min-w-[460px]">
               <thead><tr className="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400"><th className="py-2 pr-3 font-bold">Tanggal</th><th className="py-2 pr-3 font-bold">Aksara</th><th className="py-2 pr-3 font-bold">Level</th><th className="py-2 pr-3 font-bold">Skor</th><th className="py-2 pr-3 font-bold">Akurasi</th><th className="py-2 font-bold">Durasi</th></tr></thead>
